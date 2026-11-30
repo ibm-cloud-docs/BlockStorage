@@ -2,7 +2,7 @@
 
 copyright:
   years: 2014, 2026
-lastupdated: "2026-06-05"
+lastupdated: "2026-11-30"
 
 keywords: Block Storage for Classic, iSCSI LUN, secondary storage, SLCLI, API, provisioning, cloning, replication, duplicate volume
 
@@ -225,4 +225,4 @@ If you want to clone your volume and use it independently from the original volu
 ## Identifying {{site.data.keyword.blockstorageshort}} on your invoice
 {: #LUNonInvoice}
 
-All volumes appear on your invoice as a line item. Endurance appears as “Endurance Storage Service” and Performance appears as "Performance Storage Service" The rate varies based on your storage level. You can expand on Endurance or Performance to see that it's {{site.data.keyword.blockstorageshort}}.
+All volumes appear on your invoice as a line item. Endurance appears as "Endurance Storage Service" and Performance appears as "Performance Storage Service". The rate varies based on your storage level. You can expand on Endurance or Performance to see that it's {{site.data.keyword.blockstorageshort}}.

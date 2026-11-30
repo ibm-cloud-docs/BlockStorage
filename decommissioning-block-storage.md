@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-11-30"
 
 keywords: Block Storage for Classic, delete volume, cancel LUN, decommission, authorized hosts, device permissions, reclaim
 
@@ -20,19 +20,19 @@ Before you delete a {{site.data.keyword.blockstorageshort}} volume, complete the
 ## Pre-deletion checklist
 {: #block-storage-deletion-checklist}
 
-Work through each item before you submit a cancellation request. Skipping steps is the most common cause of accidental data loss.
+Work through each of the following sections, in order, before you submit a cancellation request. Skipping steps is the most common cause of accidental data loss.
 
-### 1. Confirm ownership and purpose
+### Confirm ownership and purpose
 {: #checklist-ownership}
 
 Check the **Notes** field on the volume details page and confirm with the team that originally ordered the volume. The volume name alone does not identify the workload or the data it contains. For more information, see [Viewing {{site.data.keyword.blockstorageshort}} volume details in the console](/docs/BlockStorage?topic=BlockStorage-managingstorage&interface=ui#viewLUNdeetsUI){: ui}[Viewing {{site.data.keyword.blockstorageshort}} volume details from the CLI](/docs/BlockStorage?topic=BlockStorage-managingstorage&interface=cli#viewLUNdeetsCLI){: cli}.
 
-### 2. Understand what "authorized hosts" means
+### Understand what "authorized hosts" means
 {: #checklist-authorized-hosts}
 
 An authorized host can mount the volume. An empty authorized-host list is not sufficient evidence that a volume is unused or safe to delete. If authorized hosts are present, confirm with the host owners that the volume is no longer required before you proceed with deletion.
 
-### 3. Verify the authorized-host list under the correct user
+### Verify the authorized-host list under the correct user
 {: #checklist-verify-host-list}
 
 The portal, the CLI (`ibmcloud sl block access-list`), and the SoftLayer API (`SoftLayer_Network_Storage::getObject` with `allowedVirtualGuests`, `allowedHardware`, `allowedSubnets`, or `allowedIpAddresses`) return only the hosts the calling user has Classic infrastructure device permission to see. A user without permission to view a server receives HTTP 200 with an empty list, not an error. An empty list does not confirm that the volume has no authorized hosts.
@@ -45,7 +45,7 @@ If you are scripting the authorization check, treat an empty host list as **unve
 
 For more information, see [Viewing the list of hosts that are authorized to access a {{site.data.keyword.blockstorageshort}} volume in the console](/docs/BlockStorage?topic=BlockStorage-managingstorage&interface=ui#viewauthhostUI){: ui}[Viewing the list of hosts that are authorized to access a {{site.data.keyword.blockstorageshort}} volume from the CLI](/docs/BlockStorage?topic=BlockStorage-managingstorage&interface=cli#viewauthhostCLI){: cli}[Viewing the list of hosts that are authorized to access a {{site.data.keyword.blockstorageshort}} volume with Terraform](/docs/BlockStorage?topic=BlockStorage-managingstorage&interface=terraform#viewauthhostTerraform){: terraform}.
 
-### 4. Check actual data usage on the host
+### Check actual data usage on the host
 {: #checklist-data-usage}
 
 {{site.data.keyword.blockstorageshort}} volumes do not report bytes used. The `bytes_used` column in `ibmcloud sl block volume-list` is not a reliable usage indicator for block volumes. To determine whether data is present on a block volume, inspect the volume from the authorized host:
@@ -54,7 +54,7 @@ For more information, see [Viewing the list of hosts that are authorized to acce
 - Check mount points and file system usage with `df -h` or equivalent commands.
 - Confirm with the application or database team that no live workload depends on the volume.
 
-### 5. Unmount and disconnect the volume from every host
+### Unmount and disconnect the volume from every host
 {: #checklist-unmount}
 
 Before you revoke authorization or cancel the volume, unmount the volume from all operating systems and log out of the iSCSI target. Canceling a mounted volume can cause data corruption or stale sessions on the host.
@@ -67,17 +67,17 @@ Follow the instructions for your operating system to safely unmount and disconne
 - [Unmounting {{site.data.keyword.blockstorageshort}} volumes on CloudLinux 8](/docs/BlockStorage?topic=BlockStorage-mountingCloudLin8#unmountingcloudlin)
 - [Unmounting {{site.data.keyword.blockstorageshort}} volumes on Microsoft Windows](/docs/BlockStorage?topic=BlockStorage-mountingWindows#unmountingWin)
 
-### 6. Revoke all host authorizations
+### Revoke all host authorizations
 {: #checklist-revoke}
 
 After the volume is unmounted from every host, revoke access for all authorized hosts. For more information, see [Revoking a host's access to {{site.data.keyword.blockstorageshort}} in the console](/docs/BlockStorage?topic=BlockStorage-managingstorage&interface=ui#revokeauthinUI){: ui}[Revoking access from the CLI](/docs/BlockStorage?topic=BlockStorage-managingstorage&interface=cli#revokeCLI){: cli}.
 
-### 7. Cancel active replication and remove dependent duplicates
+### Cancel active replication and remove dependent duplicates
 {: #checklist-replication}
 
 Active replicas and dependent duplicate volumes block reclamation of the original volume. Cancel any replication partnerships and remove any dependent duplicates before you request deletion. For more information, see [Replication](/docs/BlockStorage?topic=BlockStorage-replication) and [Creating a duplicate volume](/docs/BlockStorage?topic=BlockStorage-duplicatevolume).
 
-### 8. Understand the reclaim timeline
+### Understand the reclaim timeline
 {: #checklist-reclaim}
 
 After a cancellation request, the volume is reclaimed approximately 24 hours later (for immediate cancellation) or on the next billing anniversary date. After the volume is reclaimed, the volume and all of its data are permanently destroyed and cannot be recovered. To stop a pending cancellation, open a [Support case](/unifiedsupport/cases/add){: external} before the reclaim runs.

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2014, 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-11-30"
 
 keywords: Block Storage for Classic, iSCSI, provisioning, performance, security, troubleshooting, encryption
 
@@ -120,7 +120,7 @@ IOPS is enforced at the volume level. In other words, two hosts connected to a v
 {: faq}
 {: support}
 
-No, {{site.data.keyword.cloud_notm}} does not guarantee a minimum IOPS value. IOPS (input/output operations per second) are driven by the compute host where the block storage is mounted, not by the storage itself. The storage volume has an upper IOPS limit and a throughput limit based on your provisioned configuration. These are maximum thresholds, not minimum guarantees.
+No, {{site.data.keyword.cloud_notm}} does not guarantee a minimum IOPS value. IOPS (input/output operations per second) are driven by the compute host where the block storage is mounted, not by the storage itself. The storage volume has a maximum IOPS limit and a throughput limit based on your provisioned configuration. These are maximum thresholds, not minimum guarantees.
 
 When you provision a {{site.data.keyword.blockstorageshort}} volume, you select an IOPS tier (for Endurance) or specify a custom IOPS value (for Performance). This value represents the maximum IOPS that the volume can handle. The actual IOPS that you experience depends on your application's workload and the I/O operations that your compute host generates.
 
