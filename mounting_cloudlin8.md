@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-10-12"
+lastupdated: "2026-12-02"
 
 keywords: IBM Block Storage, MPIO, iSCSI, volume, mount secondary storage, mount storage in CloudLinux 8
 
@@ -143,7 +143,7 @@ InitiatorName=<value-from-the-Portal>
 {: #configcredclin8}
 {: step}
 
-Edit the following settings in `/etc/iscsi/iscsid.conf` by using the username and password from the {{site.data.keyword.cloud}} console. U se uppercase for CHAP (Challenge-Handshake Authentication Protocol) names.
+Edit the following settings in `/etc/iscsi/iscsid.conf` by using the username and password from the {{site.data.keyword.cloud}} console. Use uppercase for CHAP (Challenge-Handshake Authentication Protocol) names.
 
 ```sh
 node.session.auth.authmethod = CHAP

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2014, 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-12-02"
 
 keywords: Block Storage for Classic, limit increase, global quota, quota increase
 
@@ -86,7 +86,6 @@ The API call shows the combined number of {{site.data.keyword.blockstorageshort}
 {: #increaseblocklimits}
 
 Request a provisioning limit increase by submitting a support case to get a higher volume limit for a specific data center.
-{: shortdesc}
 
 In the case, provide the following information:
 
