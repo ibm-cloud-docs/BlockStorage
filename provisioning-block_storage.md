@@ -2,7 +2,7 @@
 
 copyright:
   years: 2014, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-04"
 
 keywords: Block Storage for Classic, iSCSI LUN, secondary storage, SLCLI, API, provisioning, cloning, replication, duplicate volume
 
@@ -142,7 +142,7 @@ For a successful order, you must specify the following parameters:
 - `iops` - Number of IOPS for a "Performance" order
 - `tier_level` - Tier level to use for an "Endurance" order
 - `snapshot_size` - The size of optional snapshot space, if snapshot space is also ordered (None if not ordered)
-- `service_offering` - Requested offering package to use in the order ('storage_as_a_service', 'enterprise', or 'performance')
+- `service_offering` - Requested offering package to use in the order (`storage_as_a_service`, `enterprise`, or `performance`)
 - `hourly_billing_flag` - Billing type, monthly (False) or hourly (True), default to monthly.
 
 For more information about ordering {{site.data.keyword.blockstorageshort}} through the API, see [BlockStorageManager](https://softlayer-python.readthedocs.io/en/latest/api/managers/SoftLayer.managers.BlockStorageManager/){: external}.
