@@ -9,53 +9,53 @@ keywords: Block Storage for Classic, iSCSI LUN, secondary storage, SLCLI, API, p
 subcollection: BlockStorage
 
 ---
+
 {{site.data.keyword.attribute-definition-list}}
 {: ui-linked}
-
 
 # Ordering {{site.data.keyword.blockstorageshort}} volumes
 {: #orderingBlockStorage}
 
-Provision {{site.data.keyword.blockstorageshort}} with customizable capacity and performance options using Endurance or Performance tiers to meet your workload requirements.
+Provision {{site.data.keyword.blockstorageshort}} with customizable capacity and performance options by using Endurance or Performance tiers to meet your workload requirements.
 {: shortdesc}
 
-- You can provision with **Endurance** tiers that feature pre-defined performance levels to fit workloads that don't have well-defined performance requirements.
-    - **0.25 IOPS per GB** is designed for workloads with low I/O intensity. These workloads are typically characterized by having a large percentage of data inactive at a time. Example applications include storing mailboxes or departmental-level file shares. The CLI and API responses show this tier as `LOW_INTENSITY_TIER`.
-    - **2 IOPS per GB** is designed for most general-purpose usage. Example applications include hosting small databases that are backing web applications or virtual machine disk images for a hypervisor. The CLI and API responses show this tier as `READHEAVY_TIER`.
-    - **4 IOPS per GB** is designed for higher-intensity workloads. These workloads are typically characterized by having a high percentage of data active at a time. Example applications include transactional and other performance-sensitive databases. The CLI and API responses show this tier as `WRITEHEAVY_TIER`.
-    - **10 IOPS per GB** is designed for the most demanding workloads such as those created by NoSQL databases, and data processing for Analytics. This tier is available for storage that is provisioned up to 4 TB. The CLI and API responses show this tier as `10_IOPS_PER_GB`.
+You can order {{site.data.keyword.blockstorageshort}} volumes in the console, from the CLI, with the API, or Terraform. You can provision {{site.data.keyword.blockstorageshort}} and fine-tune your volumes to meet your capacity and IOPS needs. Get the most out of your storage with two options for specifying IOPS: Endurance and Performance.
 
-- You can fine-tune your storage to meet specific performance requirements and build a high-powered **Performance** environment by specifying the total number of input/output operations per second (IOPS). The available **custom** IOPS range depends on the volume capacity. The following table shows the available IOPS ranges based on volume size.
+- You can choose from Endurance IOPS tiers that feature pre-defined performance levels to fit workloads that don't have well-defined performance requirements.
+   - **0.25 IOPS per GB** is designed for workloads where most data is inactive at a time. Example applications include storing mailboxes or departmental-level file shares. The CLI and API responses show this tier as `LOW_INTENSITY_TIER`.
+   - **2 IOPS per GB** is designed for most general-purpose usage. Example applications include hosting small databases that are backing web applications or virtual machine disk images for a hypervisor. The CLI and API responses show this tier as `READHEAVY_TIER`.
+   - **4 IOPS per GB** is designed for higher-intensity workloads. These workloads are typically characterized by having a high percentage of data active at a time. Example applications include transactional and other performance-sensitive databases. The CLI and API responses show this tier as `WRITEHEAVY_TIER`.
+   - **10 IOPS per GB** is designed for the most demanding workloads such as those created by NoSQL databases, and data processing for Analytics. This tier is available for storage that is provisioned up to 4 TB. The CLI and API responses show this tier as `10_IOPS_PER_GB`.
+- You can fine-tune your storage to meet specific performance requirements by specifying the total number of IOPS with Performance. The available **custom** IOPS range depends on the volume capacity. The following table shows the available IOPS ranges based on volume size.
 
-     | Volume size (GB) | IOPS range |
-     |-------------|-----------------|
-     | 10 - 39     | 100 - 1,000 |
-     | 40 - 79     | 100 - 2,000 |
-     | 80 - 99     | 100 - 4,000 |
-     | 100 - 499   | 100 - 6,000 |
-     | 500 - 999   | 100 - 10,000|
-     | 1,000 - 1,999 | 100 - 20,000|
-     | 2,000 - 2,999 | 200 - 40,000|
-     | 3,000 - 3,999 | 200 - 48,000|
-     | 4,000 - 7,999 | 300 - 48,000|
-     | 8,000 - 9,999 | 500 - 48,000 |
-     | 10,000 - 12,000 | 1,000 - 48,000 |
-     {: caption="Available IOPS based on volume size" caption-side="bottom"}
+   | Volume size (GB) | IOPS range |
+   |-------------|-----------------|
+   | 10 - 39     | 100 - 1,000 |
+   | 40 - 79     | 100 - 2,000 |
+   | 80 - 99     | 100 - 4,000 |
+   | 100 - 499   | 100 - 6,000 |
+   | 500 - 999   | 100 - 10,000|
+   | 1,000 - 1,999 | 100 - 20,000|
+   | 2,000 - 2,999 | 200 - 40,000|
+   | 3,000 - 3,999 | 200 - 48,000|
+   | 4,000 - 7,999 | 300 - 48,000|
+   | 8,000 - 9,999 | 500 - 48,000 |
+   | 10,000 - 12,000 | 1,000 - 48,000 |
+   {: caption="Available IOPS based on volume size" caption-side="bottom"}
 
-By default, you can provision a combined total of 700 {{site.data.keyword.blockstorageshort}} and {{site.data.keyword.filestorage_short}} volumes. To increase the number of your volumes, contact your sales representative. For more information about increasing limits, see [Managing Storage limits](/docs/BlockStorage?topic=BlockStorage-managingstoragelimits).
+By default, you can provision a combined total of 700 {{site.data.keyword.blockstorageshort}} and {{site.data.keyword.filestorage_short}} volumes. To increase the number of your volumes, contact your sales representative. For more information, see [Managing storage limits](/docs/BlockStorage?topic=BlockStorage-managingstoragelimits).
 {: important}
 
 ## Ordering {{site.data.keyword.blockstorageshort}} in the console
 {: #orderingthroughConsole}
 {: ui}
 
-1. Log in to the [{{site.data.keyword.cloud_notm}} catalog](/catalog){: external}, and click **Storage**. Then, select **{{site.data.keyword.blockstorageshort}}**, and click **Create**.
+1. Log in to the [{{site.data.keyword.cloud}} catalog](/catalog){: external} and click **Storage**. Then, select **{{site.data.keyword.blockstorageshort}}**. Click **Create**.
 2. Select your deployment location (region, location, zone).
-   - Make sure that the new Storage is added in the same location as the Compute host or hosts that you have.
+   - Make sure that the new storage is added in the same location as the Compute host or hosts that you have.
 3. Billing. You can choose between Monthly or Hourly Billing.
-   - With **hourly** billing, the number of hours the block volume was present on the account is calculated at the time the volume is deleted or at the end of the billing cycle. Which ever comes first. Hourly billing is a good choice for storage that is used for a few days or less than a full month.
+   - With **hourly** billing, you are charged for each hour the block volume exists on the account until the volume is deleted or the billing cycle ends, whichever comes first. Hourly billing is a good choice for storage that is used for a few days or less than a full month.
    - With **monthly** billing, the calculation for the price is pro-rated from the date of creation to the end of the billing cycle and billed immediately. If a block volume is deleted before the end of the billing cycle, the difference is not refunded. Monthly billing is a good choice for storage that is used in production workloads that use data that needs to be stored and accessed for long periods of time (month or longer).
-
 4. Enter your storage size in the **Size** field.
 5. Select the size of the Snapshot space from the list.
 
@@ -73,7 +73,7 @@ By default, you can provision a combined total of 700 {{site.data.keyword.blocks
    Discounts are applied when the order is processed.
    {: note}
 
-9. Acknowledge that you reviewed the terms and conditions by checking the appropriate box.
+9. Review your order, and read the service agreement. If you agree with the terms, check the box.
 10. Click **Create**. Your new storage allocation is available in a few minutes.
 
 ## Ordering {{site.data.keyword.blockstorageshort}} from the CLI
@@ -91,7 +91,7 @@ Each order must have an associated location (data center). When you order {{site
 ### Provisioning from the IBMCLOUD CLI
 {: #orderingthroughICCLI}
 
-Use the `ibmcloud sl block volume-order` command to order a new block volume. The following example provisions a new 500-GB block volume in the DAL13 data center with a tiered performance profile (4 IOPS per GB) and 500 GB snapshot space.
+Use the `ibmcloud sl block volume-order` command to order a block volume. The following example provisions a 500-GB block volume in the DAL13 data center with a tiered performance profile (4 IOPS per GB) and 500 GB snapshot space.
 
 ```sh
 $ ibmcloud sl block volume-order --storage-type endurance --size 500 --tier 4 -d dal13 --snapshot-size 500 --os-type LINUX
@@ -103,17 +103,17 @@ Order 110758744 was placed.
  > 500 GBs
  > 4 IOPS per GB
  > 500 GB (Snapshot Space)
+
+You may run 'ibmcloud sl block volume-list --order 110758744' to find this block volume after it is ready.
 ```
 {: codeblock}
-
-You can run `ibmcloud sl block volume-list` command with `--order 110758744` parameter to find this block volume when it is ready.
 
 For more information about all of the parameters that are available for this command, see [ibmcloud sl block volume-order](/docs/cli?topic=cli-sl-block-storage#sl_block_volume_order).
 
 ### Provisioning from the SLCLI
 {: #orderingthroughSLCLI}
 
-Use the `slcli block volume-order` command to provision the block volume. The following example shows how to order a 10 GB {{site.data.keyword.blockstorageshort}} volume with 100 IOPS per GB.
+Use the `slcli block volume-order` command to provision the block volume. The following example shows how to order a 20 GB {{site.data.keyword.blockstorageshort}} volume with 100 IOPS.
 
 ```sh
 $ slcli block volume-order --storage-type performance --size 20 --location dal10 --iops 100 --os-type LINUX --snapshot-size 20
@@ -124,31 +124,48 @@ Order #32076317 placed successfully!
 > 100 IOPS
 > 20 GB (Snapshot Space)
 ```
-{: screen}
+{: codeblock}
 
-For more information about Window OS types, see the [FAQ](/docs/BlockStorage?topic=BlockStorage-block-storage-faqs#windowsOStypes).
+For more information about Windows OS types, see the [FAQ](/docs/BlockStorage?topic=BlockStorage-block-storage-faqs#windowsOStypes).
 
 ## Ordering {{site.data.keyword.blockstorageshort}} with the API
 {: #orderingthroughAPI}
 {: api}
 
-The method `order_block_volume` (storage_type, location, size, os_type, iops=None, tier_level=None, snapshot_size=None, service_offering='storage_as_a_service', hourly_billing_flag=False) places an order for a block volume.
+The `order_block_volume` method places an order for a block volume.
 
-For a successful order, you must specify the following parameters:
-- `storage_type` - 'performance' or 'endurance'
-- `location` - Data center in which to order iSCSI volume
-- `size` - Size of the volume, in GB
-- `os_type` - OS Type to use for volume alignment, see help for list
-- `iops` - Number of IOPS for a "Performance" order
-- `tier_level` - Tier level to use for an "Endurance" order
-- `snapshot_size` - The size of optional snapshot space, if snapshot space is also ordered (None if not ordered)
-- `service_offering` - Requested offering package to use in the order (`storage_as_a_service`, `enterprise`, or `performance`)
-- `hourly_billing_flag` - Billing type, monthly (False) or hourly (True), default to monthly.
+You must specify the following parameters for a successful order.
+
+`storage_type`
+:   Order type: "performance" or "endurance".
+
+`location`
+:   Data center in which to order the iSCSI volume.
+
+`size`
+:   Size of the volume, in GB.
+
+`os_type`
+:   OS type to use for volume alignment. See the help for a list of supported values.
+
+`iops`
+:   Number of IOPS for a "Performance" order.
+
+`tier_level`
+:   Tier level to use for an "Endurance" order.
+
+`snapshot_size`
+:   Size of optional snapshot space, if snapshot space is also to be ordered. None if not ordered.
+
+`service_offering`
+:   Requested offering package to use in the order (`storage_as_a_service`).
+
+`hourly_billing_flag`
+:   Billing type, monthly (False) or hourly (True), default to monthly.
+
+To access all current features, order `Storage-as-a-Service Package 759`.
 
 For more information about ordering {{site.data.keyword.blockstorageshort}} through the API, see [BlockStorageManager](https://softlayer-python.readthedocs.io/en/latest/api/managers/SoftLayer.managers.BlockStorageManager/){: external}.
-
-To be able to access all the new features, order `Storage-as-a-Service Package 759`.
-{: tip}
 
 ## Ordering {{site.data.keyword.blockstorageshort}} with Terraform
 {: #orderingthroughTerraform}
@@ -164,17 +181,17 @@ You can use the following example to create a 20 GB block storage volume with 10
 
 ```terraform
 resource "ibm_storage_block" "test1" {
-        type = "Endurance"
-        datacenter = "dal09"
-        capacity = 20
-        iops = 0.25
-        os_format_type = "Linux"
+  type           = "Endurance"
+  datacenter     = "dal09"
+  capacity       = 20
+  iops           = 0.25
+  os_format_type = "Linux"
 
-        # Optional fields
-        allowed_virtual_guest_ids = [ 27699397 ]
-        allowed_ip_addresses = ["10.40.98.193", "10.40.98.200"]
-        snapshot_capacity = 10
-        hourly_billing = true
+  # Optional fields
+  allowed_virtual_guest_ids = [ 27699397 ]
+  allowed_ip_addresses      = ["10.40.98.193", "10.40.98.200"]
+  snapshot_capacity         = 10
+  hourly_billing            = true
 }
 ```
 {: codeblock}
@@ -188,16 +205,16 @@ You can use the following example to create a 20 GB block storage volume with cu
 
 ```terraform
 resource "ibm_storage_block" "test2" {
-        type = "Performance"
-        datacenter = "dal09"
-        capacity = 20
-        iops = 100
-        os_format_type = "Linux"
+  type           = "Performance"
+  datacenter     = "dal09"
+  capacity       = 20
+  iops           = 100
+  os_format_type = "Linux"
 
-        # Optional fields
-        allowed_virtual_guest_ids = [ 27699397 ]
-        allowed_ip_addresses = ["10.40.98.193", "10.40.98.200"]
-        hourly_billing = true
+  # Optional fields
+  allowed_virtual_guest_ids = [ 27699397 ]
+  allowed_ip_addresses      = ["10.40.98.193", "10.40.98.200"]
+  hourly_billing            = true
 }
 ```
 {: codeblock}
@@ -208,21 +225,22 @@ For more information about the arguments and attributes, see [ibm_storage_block]
 {: #mountingnewLUN}
 
 When your provisioning request is complete, authorize your hosts to access the new storage and configure your connection. Depending on your host's operating system, follow the appropriate link.
-- [RHEL 9]{: tag-linux} [Mount iSCSI volume on Red Hat Enterprise Linux&reg; 9](/docs/BlockStorage?topic=BlockStorage-mountingRHEL).
-- [CloudLinux 8]{: tag-linux} [Mount iSCSI volume on CloudLinux 8](/docs/BlockStorage?topic=BlockStorage-mountingCloudLin8).
-- [Ubuntu 24]{: tag-linux} [Mount iSCSI volume on Ubuntu OS](/docs/BlockStorage?topic=BlockStorage-mountingUbuntu).
-- [Windows]{: tag-windows}[Mapping volumes on Microsoft Windows](/docs/BlockStorage?topic=BlockStorage-mountingWindows).
-- [cPanel]{: tag-app}[Configuring {{site.data.keyword.blockstorageshort}} for backup with cPanel](/docs/BlockStorage?topic=BlockStorage-cPanelBackups).
-- [Plesk]{: tag-app} [Configuring {{site.data.keyword.blockstorageshort}} for backup with Plesk](/docs/BlockStorage?topic=BlockStorage-PleskBackups).
+
+- [RHEL 9]{: tag-linux} [Mount iSCSI volume on Red Hat Enterprise Linux&reg; 9](/docs/BlockStorage?topic=BlockStorage-mountingRHEL)
+- [CloudLinux 8]{: tag-linux} [Mount iSCSI volume on CloudLinux 8](/docs/BlockStorage?topic=BlockStorage-mountingCloudLin8)
+- [Ubuntu 24]{: tag-linux} [Mount iSCSI volume on Ubuntu OS](/docs/BlockStorage?topic=BlockStorage-mountingUbuntu)
+- [Windows]{: tag-windows} [Mapping volumes on Microsoft Windows](/docs/BlockStorage?topic=BlockStorage-mountingWindows)
+- [cPanel]{: tag-app} [Configuring {{site.data.keyword.blockstorageshort}} for backup with cPanel](/docs/BlockStorage?topic=BlockStorage-cPanelBackups)
+- [Plesk]{: tag-app} [Configuring {{site.data.keyword.blockstorageshort}} for backup with Plesk](/docs/BlockStorage?topic=BlockStorage-PleskBackups)
 
 ## Disaster recovery considerations
 {: #DRconsiderations}
 
-To avoid data-loss and to safeguard business continuity, consider replicating your servers and storage in another data center. Replication keeps your data in sync in two different locations based on your snapshot schedule. For more information, see [Replicating data](/docs/BlockStorage?topic=BlockStorage-replication).
+To avoid data-loss and to help ensure business continuity, consider replicating your servers and storage in another data center. Replication keeps your data in sync in two different locations based on your snapshot schedule. For more information, see [Replicating data](/docs/BlockStorage?topic=BlockStorage-replication).
 
-If you want to clone your volume and use it independently from the original volume, see [Creating and managing duplicate volumes](/docs/BlockStorage?topic=BlockStorage-duplicatevolume).
+If you want to clone your volume, see [Creating and managing duplicate volumes](/docs/BlockStorage?topic=BlockStorage-duplicatevolume). Duplicate volumes can be managed independently and refreshed with data from the original volume on demand.
 
-## Identifying {{site.data.keyword.blockstorageshort}} on your invoice
+## Identifying {{site.data.keyword.blockstorageshort}} volumes on the invoice
 {: #LUNonInvoice}
 
-All volumes appear on your invoice as a line item. Endurance appears as "Endurance Storage Service" and Performance appears as "Performance Storage Service". The rate varies based on your storage level. You can expand on Endurance or Performance to see that it's {{site.data.keyword.blockstorageshort}}.
+All volumes appear on your invoice as a line item. Endurance volumes appear as _Endurance Storage Service_ and Performance volumes appear as _Performance Storage Service_. The rate varies based on your storage level. You can expand on Endurance or Performance to see that it's {{site.data.keyword.blockstorageshort}}.

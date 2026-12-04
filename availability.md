@@ -46,7 +46,7 @@ The eleven 9's durability target applies within a single Availability Zone. To p
 ## High availability
 {: #storavailability}
 
-{{site.data.keyword.blockstorageshort}} is designed to achieve high availability through enterprise-grade hardware and redundant architecture. Data is stored across multiple physical disks on high-availability (HA) paired nodes. Each storage node maintains multiple paths to both its own Solid-State Drives (SSDs) and its partner node's SSDs. This multi-path configuration helps ensure continued operation during path failures or controller failures, as nodes can access partner disks for uninterrupted service. Redundant network ports and paths provide added protection against network failures.
+{{site.data.keyword.blockstorageshort}} is designed to achieve high availability through enterprise-grade hardware and redundant architecture. Data is stored across multiple physical disks on high-availability (HA) paired nodes. Each storage node maintains multiple paths to both its own Solid-State Drives (SSDs) and its partner node's SSDs. This multi-path configuration helps ensure continued operation during path failures or controller failures, as nodes can access partner disks for uninterrupted service. Redundant network ports and paths provide protection against network failures.
 
 ## Encryption
 {: #storencryption}
