@@ -2,7 +2,7 @@
 
 copyright:
   years: 2014, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-04"
 
 keywords: Block Storage for Classic, iSCSI, provisioning, performance, security, troubleshooting, encryption
 
@@ -283,7 +283,7 @@ Link aggregation (such as LACP or 802.3ad) through NIC teaming does not work the
 Bonding works between a server and switch. However, MPIO works between a storage server and the host, even if a switch is in the path.
 
 For more information, see one of the following articles.
-- [Linux]{: tag-linux} [Is the use of bonded Network Card Interfaces (NIC) recommended with iSCSI?](https://access.redhat.com/solutions/41899){: external}
+- [Linux]{: tag-linux} [Is the use of bonded Network Card Interfaces (NIC) recommended with iSCSI?](https://access.redhat.com/kb/41899){: external}
 - [Windows]{: tag-windows} [NIC Teaming and iSCSI](https://learn.microsoft.com/en-us/archive/msdn-technet-forums/441d2157-119d-4b1e-b40c-1aa3670e44a6){: external}.
 - [VMware]{: tag-cool-gray} [Host requirements for link aggregation](https://knowledge.broadcom.com/external/article?legacyId=1001938){: external}.
 
@@ -678,7 +678,7 @@ All File and {{site.data.keyword.blockstorageshort}} services are thin-provision
 {: #staasV2migration}
 {: faq}
 
-You can notice that your Storage volumes are now billed as "Endurance Storage Service" or "Performance Storage Service" instead of "Enterprise Storage". You can also have new options in the console, such as the ability to adjust IOPS or increase capacity. {{site.data.keyword.cloud}} strives to continuously improve storage capabilities. As hardware gets upgraded in the data centers, storage volumes that are in those data centers are also upgraded to use all enhanced features. The price that you pay for your Storage volume does not change with this upgrade.
+You can notice that your Storage volumes are now billed as **Endurance Storage Service** or **Performance Storage Service** instead of **Enterprise Storage**. You can also have new options in the console, such as the ability to adjust IOPS or increase capacity. {{site.data.keyword.cloud}} strives to continuously improve storage capabilities. As hardware gets upgraded in the data centers, storage volumes that are in those data centers are also upgraded to use all enhanced features. The price that you pay for your Storage volume does not change with this upgrade.
 
 ## How durable is {{site.data.keyword.blockstorageshort}}?
 {: #stordurabilityfaq}

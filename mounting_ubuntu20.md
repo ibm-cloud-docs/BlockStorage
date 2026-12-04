@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-12-04"
 
 keywords: MPIO, iSCSI LUNs, multipath configuration file, Ubuntu 20, multipath, mpio, Linux, Ubuntu
 
@@ -288,7 +288,7 @@ The iscsiadm utility is a command-line tool that is used for the discovery and l
    ```
    {: screen}
 
-   If MPIO isn't configured correctly, your storage device might disconnect and appear offline when a network outage occurs or when {{site.data.keyword.cloud}} teams perform maintenance. MPIO provides an extra level of connectivity during those events, and keeps an established session to the volume with active read/write operations.
+   If MPIO isn't configured correctly, your storage device might disconnect and appear offline when a network outage occurs or when {{site.data.keyword.cloud}} teams perform maintenance. MPIO provides redundant connectivity during those events, and keeps an established session to the volume with active read/write operations.
 
    In the example,`3600a0980383056666424506a33426478` is the WWID that is persistent while the volume exists. It is recommended that your application uses the WWID. It's also possible to assign easier-to-read names by using "user_friendly_names" or "alias" keywords in multipath.conf.
    {: tip}

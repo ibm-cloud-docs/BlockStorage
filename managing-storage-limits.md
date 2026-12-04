@@ -2,7 +2,7 @@
 
 copyright:
   years: 2014, 2026
-lastupdated: "2026-12-02"
+lastupdated: "2026-12-04"
 
 keywords: Block Storage for Classic, limit increase, global quota, quota increase
 
@@ -95,11 +95,11 @@ In the case, provide the following information:
 
    For example, your answer can be something similar to a "new VMware&reg; datastore", "a new development and testing (`dev/test`) environment", "an SQL database", or "logging".
 
-- **How many extra Block volumes are needed by type, size, IOPS, and location?**
+- **How many more Block volumes are needed by type, size, IOPS, and location?**
 
    For example, "25x Endurance 2 TB @ 4 IOPS in DAL09" or "25x Performance 4 TB @ 2 IOPS in WDC04."
 
-- **How many extra File volumes are needed by type, size, IOPS, and location?**
+- **How many more File volumes are needed by type, size, IOPS, and location?**
 
    For example, "25x Performance 20 GB @ 10 IOPS in DAL09" or "50x Endurance 2 TB @ 0.25 IOPS in SJC03."
 

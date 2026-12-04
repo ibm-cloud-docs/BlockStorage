@@ -2,7 +2,7 @@
 
 copyright:
   years: 2014, 2026
-lastupdated: "2026-12-03"
+lastupdated: "2026-12-04"
 
 keywords:  Block Storage, block storage, snapshot, snapshot space, snapshot schedule, create snapshot schedule, manual snapshot, view snapshot space, modify snapshot space, SLCLI, API, restore from snapshot
 
@@ -314,7 +314,7 @@ Options:
 {: #changesnapshotspaceUI}
 {: ui}
 
-You can add snapshot space to a volume that didn't previously have any or that requires extra snapshot space.
+You can add snapshot space to a volume that didn't previously have any or that requires more snapshot space.
 
 Snapshot space can be increased. It can't be reduced. You can start with a modest amount of space until you determine how much space you need. Automated and manual snapshots share the space.
 {: note}

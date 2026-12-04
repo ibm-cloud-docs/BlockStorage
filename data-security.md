@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-12-04"
 
 keywords: data encryption in Block Storage, data storage for Block Storage, bring your own keys for Block Storage, BYOK for Block Storage, key management for Block Storage, key encryption for Block Storage, personal data in Block Storage, data deletion for Block Storage, data in Block Storage, data security in Block Storage
 
@@ -21,7 +21,7 @@ Learn how {{site.data.keyword.blockstorageshort}} securely manages your data wit
 ## How your data is stored and encrypted in {{site.data.keyword.blockstorageshort}}
 {: #data-storage}
 
-{{site.data.keyword.blockstoragefull}} that is provisioned with either Endurance or Performance option is secured with provider-managed encryption, at no extra cost and no impact to performance.
+{{site.data.keyword.blockstoragefull}} that is provisioned with either Endurance or Performance option is secured with provider-managed encryption, at no added cost and no impact to performance.
 {: shortdesc}
 
 The provider-managed encryption-at-rest feature uses the following industry standard protocols:

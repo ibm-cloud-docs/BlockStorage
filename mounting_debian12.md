@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-12-04"
 
 keywords: MPIO, iSCSI LUNs, multipath configuration file, Debian 12, multipath, mpio, Linux, Debian
 
@@ -453,7 +453,7 @@ As a system administrator, you can manage the access to data on the mounted volu
 ## Verifying MPIO configuration
 {: #verifyMPIOLinuxdebian}
 
-If MPIO isn't configured correctly, your storage device might disconnect and appear offline when a network outage occurs or when {{site.data.keyword.cloud}} teams perform maintenance. MPIO provides an extra level of connectivity during those events, and keeps an established session to the volume with active read/write operations.
+If MPIO isn't configured correctly, your storage device might disconnect and appear offline when a network outage occurs or when {{site.data.keyword.cloud}} teams perform maintenance. MPIO provides redundant connectivity during those events, and keeps an established session to the volume with active read/write operations.
 
 * To check whether multipath is picking up the devices, list the current configuration. If it is configured correctly, then a single group exists for each volume, with a number of paths equal to the number of iSCSI sessions.
 
