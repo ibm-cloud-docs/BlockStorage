@@ -2,7 +2,7 @@
 
 copyright:
   years: 2014, 2026
-lastupdated: "2026-06-05"
+lastupdated: "2026-12-05"
 
 keywords: Block Storage for Classic, performance tuning, host performance improvement,
 
@@ -33,6 +33,6 @@ Performance tuning is typically a trial-and-error process. For example, for the 
 
 Host queue depth is typically adjusted in the host bus adapter driver or the hypervisor, and sometimes in the application. Standard defaults such as 32 or 64 can cause excessive host or application latency.
 
-If one host or hypervisor is using multiple performance tiers, use the queue depth for the fastest tier and observe latency on the slowest performance tier.
+When a single host or hypervisor accesses multiple performance tiers, set the queue depth for the fastest tier and monitor latency on the slowest tier.
 
-If latency on the lowest tier is unacceptable, adjust the queue depth until a balance of latency and performance is achieved for all tiers.
+If the slowest tier experiences unacceptable latency, adjust the queue depth until you find an acceptable balance between latency and performance for all tiers.

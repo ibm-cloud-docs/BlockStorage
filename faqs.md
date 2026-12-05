@@ -2,7 +2,7 @@
 
 copyright:
   years: 2014, 2026
-lastupdated: "2026-12-04"
+lastupdated: "2026-12-05"
 
 keywords: Block Storage for Classic, iSCSI, provisioning, performance, security, troubleshooting, encryption
 
@@ -120,7 +120,7 @@ IOPS is enforced at the volume level. In other words, two hosts connected to a v
 {: faq}
 {: support}
 
-No, {{site.data.keyword.cloud_notm}} does not guarantee a minimum IOPS value. IOPS (input/output operations per second) are driven by the compute host where the block storage is mounted, not by the storage itself. The storage volume has a maximum IOPS limit and a throughput limit based on your provisioned configuration. These are maximum thresholds, not minimum guarantees.
+No, {{site.data.keyword.cloud_notm}} does not guarantee a minimum IOPS value. IOPS (input/output operations per second) are driven by the compute host where the block storage is mounted, not by the storage itself. The storage volume has a maximum IOPS limit and a throughput limit based on your provisioned configuration. These values are maximum thresholds, not minimum guarantees.
 
 When you provision a {{site.data.keyword.blockstorageshort}} volume, you select an IOPS tier (for Endurance) or specify a custom IOPS value (for Performance). This value represents the maximum IOPS that the volume can handle. The actual IOPS that you experience depends on your application's workload and the I/O operations that your compute host generates.
 
@@ -130,7 +130,7 @@ The storage system can throttle data traffic based on two factors:
 
 If your application uses an I/O size larger than the nominal 16 KB, the throughput limit is reached before the IOPS limit. For example, with a 6000 IOPS volume:
 - At 16 KB I/O size: You can achieve 6000 IOPS (~93.75 MB/sec throughput)
-- At 32 KB I/O size: Throughput limit is reached at 3000 IOPS (~93.75 MB/sec throughput)
+- At 32 KB I/O size: The throughput limit is reached at 3000 IOPS (~93.75 MB/sec throughput)
 
 For more information about how I/O size affects performance, see [What happens when a smaller block size is used to measure performance?](#smallblock)
 
@@ -306,7 +306,7 @@ You can also create a duplicate of your share and cancel the parent share. For m
 If you are considering a broader migration to {{site.data.keyword.vpc_short}}, see [Migrating data from IBM Cloud classic infrastructure to VPC](/docs/classic-to-vpc?topic=classic-to-vpc-data-migration-classic-to-vpc).
 
 
-## I cancelled my {{site.data.keyword.blockstorageshort}} volume "immediately", but it's still visible in the console. Why is it not deleted?
+## I canceled my {{site.data.keyword.blockstorageshort}} volume "immediately", but it's still visible in the console. Why is it not deleted?
 {: #24hrreclaimperiod}
 {: faq}
 {: support}
@@ -359,7 +359,7 @@ When drives are decommissioned, IBM destroys them before they are disposed of. T
 
 The cancellation process for this storage device is in progress so the Cancel action is no longer available. The volume remains visible for at least 24 hours until it is reclaimed. The UI indicates that it's inactive and the status "Cancellation pending" is displayed. The minimum 24-hour waiting period gives you a chance to void the cancellation request if needed. If you want to cancel the deletion of the volume, raise a [Support case](/unifiedsupport/cases/add){: external}.
 
-If you have not yet submitted a cancellation request, review the [pre-deletion checklist](/docs/BlockStorage?topic=BlockStorage-decommissioning-block-storage#block-storage-deletion-checklist) before you proceed.
+Before you cancel a volume, review the [pre-deletion checklist](/docs/BlockStorage?topic=BlockStorage-decommissioning-block-storage#block-storage-deletion-checklist).
 
 ## I accidentally deleted my volume, what can I do to get it back?
 {: faq}
@@ -770,7 +770,7 @@ The conversion process can take some time to complete. The bigger the volume, th
 {: #portablestorageredirect}
 {: faq}
 
-Portable storage volumes (PSVs) are an auxiliary storage solution exclusively for {{site.data.keyword.BluVirtServers_short}}. You can detach the PSV from one virtual server and attach it to another. You can connect a PSV to one virtual server at a time, and all information stored on the PSV is preserved during transfer between devices. For more information, see [Portable SAN storage](/docs/virtual-servers?topic=virtual-servers-storage-options#portable-san-storage).
+Portable storage volumes (PSVs) are an auxiliary storage solution exclusively for {{site.data.keyword.BluVirtServers_short}}. You can detach the PSV from one virtual server and attach it to another. You can connect a PSV to one virtual server at a time, and all information that is stored on the PSV is preserved during transfer between devices. For more information, see [Portable SAN storage](/docs/virtual-servers?topic=virtual-servers-storage-options#portable-san-storage).
 
 ## Can I migrate my {{site.data.keyword.blockstorageshort}} volumes to VPC?
 {: #migrate-to-vpc}
