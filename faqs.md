@@ -2,7 +2,7 @@
 
 copyright:
   years: 2014, 2026
-lastupdated: "2026-12-05"
+lastupdated: "2026-12-07"
 
 keywords: Block Storage for Classic, iSCSI, provisioning, performance, security, troubleshooting, encryption
 
@@ -285,7 +285,7 @@ Bonding works between a server and switch. However, MPIO works between a storage
 For more information, see one of the following articles.
 - [Linux]{: tag-linux} [Is the use of bonded Network Card Interfaces (NIC) recommended with iSCSI?](https://access.redhat.com/kb/41899){: external}
 - [Windows]{: tag-windows} [NIC Teaming and iSCSI](https://learn.microsoft.com/en-us/archive/msdn-technet-forums/441d2157-119d-4b1e-b40c-1aa3670e44a6){: external}.
-- [VMware]{: tag-cool-gray} [Host requirements for link aggregation](https://knowledge.broadcom.com/external/article?legacyId=1001938){: external}.
+- [VMware]{: tag-cool-gray} [Setting Up Network for iSCSI and iSER with ESXi](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-storage/configuring-iscsi-and-iser-adapters-and-storage-with-esxi/setting-up-network-for-iscsi-and-iser-with-esxi.html){: external}.
 
 ## What latency can be expected from the {{site.data.keyword.blockstorageshort}}?
 {: #latency}
