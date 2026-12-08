@@ -2,7 +2,7 @@
 
 copyright:
   years: 2018, 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-12-08"
 
 keywords: Block Storage for Classic, Plesk, backups, mountpoint, iSCSI
 
@@ -17,7 +17,7 @@ subcollection: BlockStorage
 Configure {{site.data.keyword.blockstorageshort}} for Plesk backups with root or sudo SSH access and full admin-level Plesk permissions.
 {: shortdesc}
 
-For more information, see [Plesk's Documentation for backing up and restoration](https://docs.plesk.com/en-US/obsidian/administrator-guide/backing-up-and-restoration.59256/){: external}.
+For more information, see [Plesk's Documentation for backing up and restoration](https://docs.plesk.com/en/administrator-documentation/files/backups-and-restoration/about-backing-up-and-restoration/){: external}.
 {: tip}
 
 1. Connect to the host through SSH.
